@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juan Esteban González Castro – IEX</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf7f2;
+    --ink: #1a1410;
+    --rust: #c4501a;
+    --gold: #d4a843;
+    --sage: #5a7a5e;
+    --slate: #3d5a6e;
+    --warm: #b87c52;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  /* ══════════════════════════
+     HERO / COVER
+  ══════════════════════════ */
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: clamp(48px, 8vw, 96px) clamp(24px, 6vw, 64px);
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 85%, rgba(196,80,26,.28) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 55% at 80% 15%, rgba(90,122,94,.22) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 1; max-width: 700px; }
+  .hero-tag {
+    font-size: clamp(9px, 2vw, 11px);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: clamp(20px, 4vh, 32px);
+    display: block;
+    opacity: .85;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(56px, 14vw, 112px);
+    font-weight: 900;
+    line-height: .92;
+    color: var(--cream);
+    margin-bottom: clamp(14px, 2.5vh, 22px);
+  }
+  .hero-title span { color: var(--rust); font-style: italic; }
+  .hero-sub {
+    font-size: clamp(13px, 2.5vw, 17px);
+    color: rgba(250,247,242,.5);
+    font-weight: 300;
+    letter-spacing: .5px;
+    margin-bottom: clamp(32px, 6vh, 60px);
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 4vw, 30px);
+    color: var(--cream);
+    font-weight: 700;
+    border-top: 1px solid rgba(212,168,67,.45);
+    border-bottom: 1px solid rgba(212,168,67,.45);
+    padding: clamp(10px,2vh,15px) clamp(24px,5vw,40px);
+    display: inline-block;
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: .35;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 36px;
+    background: var(--cream);
+    display: block;
+    animation: scrollLine 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%,100% { opacity: .2; transform: scaleY(.4); transform-origin: top; }
+    50%      { opacity: 1;  transform: scaleY(1);  transform-origin: top; }
+  }
+
+  /* ══════════════════════════
+     SECTIONS
+  ══════════════════════════ */
+  .section {
+    padding: clamp(56px, 10vh, 100px) clamp(24px, 8vw, 96px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sec-rust  { --accent: var(--rust);  background: #1e1008; }
+  .sec-gold  { --accent: var(--gold);  background: #161209; }
+  .sec-sage  { --accent: var(--sage);  background: #0a120b; }
+  .sec-slate { --accent: var(--slate); background: #080f14; }
+  .sec-warm  { --accent: var(--warm);  background: #160d06; }
+
+  .section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 65% 55% at 95% 50%,
+      color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .sec-bg-num {
+    position: absolute;
+    right: -15px; bottom: -40px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(140px, 25vw, 280px);
+    font-weight: 900;
+    color: var(--accent);
+    opacity: .04;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .sec-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 4px 1fr;
+    gap: 0 clamp(20px, 4vw, 40px);
+  }
+  .sec-bar {
+    background: var(--accent);
+    border-radius: 4px;
+    align-self: stretch;
+  }
+  .sec-body {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(14px, 2.5vh, 22px);
+  }
+
+  .sec-label {
+    font-size: clamp(9px, 2vw, 11px);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    opacity: .8;
+  }
+  .sec-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 6vw, 58px);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--cream);
+  }
+  .sec-title em { color: var(--accent); font-style: italic; }
+  .sec-divider {
+    width: 40px; height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  /* Cards */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: clamp(10px, 2vw, 16px);
+  }
+  .card {
+    background: rgba(250,247,242,.05);
+    border: 1px solid rgba(250,247,242,.08);
+    border-radius: 12px;
+    padding: clamp(14px, 2.5vh, 20px) clamp(14px, 2vw, 20px);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .card-icon { font-size: clamp(20px, 4vw, 26px); }
+  .card-title {
+    font-size: clamp(10px, 2vw, 12px);
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .card-text {
+    font-size: clamp(13px, 2vw, 15px);
+    color: rgba(250,247,242,.75);
+    line-height: 1.55;
+    font-weight: 300;
+  }
+  .card-text strong { color: var(--cream); font-weight: 500; }
+
+  /* Bullets */
+  .bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(12px, 2vh, 16px);
+  }
+  .bullets li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: clamp(14px, 2.2vw, 17px);
+    color: rgba(250,247,242,.8);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+  .bullets li::before {
+    content: '';
+    flex-shrink: 0;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-top: 7px;
+  }
+  .bullets li strong { color: var(--cream); font-weight: 500; }
+
+  /* Quote */
+  .quote {
+    border-left: 3px solid var(--accent);
+    padding: clamp(14px,2.5vh,20px) clamp(16px,3vw,26px);
+    background: rgba(250,247,242,.04);
+    border-radius: 0 12px 12px 0;
+  }
+  .quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(14px, 2.2vw, 20px);
+    font-style: italic;
+    color: rgba(250,247,242,.85);
+    line-height: 1.65;
+  }
+  .quote-meta {
+    margin-top: 10px;
+    font-size: clamp(9px, 1.8vw, 11px);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    opacity: .7;
+  }
+
+  /* Tags */
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    background: rgba(250,247,242,.07);
+    border: 1px solid rgba(250,247,242,.1);
+    border-radius: 40px;
+    padding: 5px clamp(12px,2.5vw,18px);
+    font-size: clamp(10px, 2vw, 13px);
+    color: rgba(250,247,242,.65);
+    font-weight: 300;
+  }
+  .tag.hi {
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    color: var(--cream);
+  }
+
+  /* ══════════════════════════
+     FOOTER / CLOSING
+  ══════════════════════════ */
+  .footer {
+    background: var(--ink);
+    min-height: 50vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: clamp(56px,10vh,100px) 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .footer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 100%, rgba(212,168,67,.14) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .footer-big {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 14vw, 120px);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: .92;
+    margin-bottom: clamp(14px, 3vh, 24px);
+    position: relative;
+    z-index: 1;
+  }
+  .footer-big span { color: var(--gold); font-style: italic; }
+  .footer-sub {
+    font-size: clamp(12px, 2.5vw, 15px);
+    color: rgba(250,247,242,.35);
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-tag">IEX · Instituto de Lenguas Extranjeras · Final Presentation</span>
+    <h1 class="hero-title">This is<br><span>Me</span></h1>
+    <p class="hero-sub">A journey through my life, habits &amp; memories</p>
+    <div class="hero-name">Juan Esteban González Castro</div>
+  </div>
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<!-- 1. PERSONAL INFO -->
+<section class="section sec-rust">
+  <div class="sec-bg-num">1</div>
+  <div class="sec-inner">
+    <div class="sec-bar"></div>
+    <div class="sec-body">
+      <span class="sec-label">Section 01</span>
+      <h2 class="sec-title">Who<br><em>I Am</em></h2>
+      <div class="sec-divider"></div>
+      <div class="cards">
+        <div class="card">
+          <span class="card-icon">👤</span>
+          <div class="card-title">About Me</div>
+          <div class="card-text"><strong>Juan Esteban González Castro</strong><br>Age: I am 17 years old<br>From: I'm from Pereira</div>
+        </div>
+        <div class="card">
+          <span class="card-icon">👨‍👩‍👧</span>
+          <div class="card-title">My Family</div>
+          <div class="card-text">I am the youngest in the family, which is made up of my father, my mother, my sister, and my dog Rocky</div>
+        </div>
+        <div class="card">
+          <span class="card-icon">🎓</span>
+          <div class="card-title">Studies / Work</div>
+          <div class="card-text">I am a student at<br><strong>I am a student at the Technological University of Pereira as a software developer</strong><br>Well, I work as a motorcycle mechanic</div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag hi">friendly</span>
+        <span class="tag">curious</span>
+        <span class="tag">creative</span>
+        <span class="tag">Humble</span>
+        <span class="tag">supportive</span>
+        <span class="tag">hard-working</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. DAILY ROUTINE -->
+<section class="section sec-gold">
+  <div class="sec-bg-num">2</div>
+  <div class="sec-inner">
+    <div class="sec-bar"></div>
+    <div class="sec-body">
+      <span class="sec-label">Section 02</span>
+      <h2 class="sec-title">My Daily<br><em>Routine</em></h2>
+      <div class="sec-divider"></div>
+      <ul class="bullets">
+        <li><strong></strong>I get up at 5 in the morning, take a shower, have breakfast, and brush my teeth.</li>
+        <li><strong></strong>Then I start working at 7 in the morning, I leave at 1 in the afternoon, during an hour I have lunch and brush and do the work or study for the university exams, I leave at 4 and enter the university at 6:30 in the evening and leave at 10, I arrive home at 11 at night, eat, take a shower and go to sleep.</li>
+        <li><strong></strong>On Sunday I go out to the bike path with my friends.</li>
+        <li><strong></strong>I never lose my smile and to move forward.</li>
+        <li>In my free time, I love learning programming and continuing to sell lotions.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3. HOUSE, CITY & FOOD -->
+<section class="section sec-sage">
+  <div class="sec-bg-num">3</div>
+  <div class="sec-inner">
+    <div class="sec-bar"></div>
+    <div class="sec-body">
+      <span class="sec-label">Section 03</span>
+      <h2 class="sec-title">My Home,<br>City <em>&amp;</em> Food</h2>
+      <div class="sec-divider"></div>
+      <div class="cards">
+        <div class="card">
+          <span class="card-icon">🏠</span>
+          <div class="card-title">My Home</div>
+          <div class="card-text"><strong>I live in Dosquebradas in the Jupiter neighborhood. In a gated community, I like it a lot because of the security, although there is a lot of noise outside, but everything is fine.</strong></div>
+          <div class="card-text"><strong>Well, in my house there is a large living room, a patio, two floors, 4 bedrooms, two bathrooms, and in my room there is only the bed, the closet, the shelf, the table</strong>
+        </div>
+        <div class="card">
+          <span class="card-icon">🍽️</span>
+          <div class="card-title">Food I Love</div>
+          <div class="card-text">I drink <strong>A bottle of water with anabolic cookies</strong> every morning.<br>I eat eggs with rice, arepa, and chocolate in the morning. <br>I love <strong>from the favorite food is a large piece of meat</strong>.</div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">a bottle of water</span>
+        <span class="tag hi">a cup of water panela</span>
+        <span class="tag">a slice of Hamburguesa</span>
+        <span class="tag">a bowl of lentejas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. ABILITIES -->
+<section class="section sec-slate">
+  <div class="sec-bg-num">4</div>
+  <div class="sec-inner">
+    <div class="sec-bar"></div>
+    <div class="sec-body">
+      <span class="sec-label">Section 04</span>
+      <h2 class="sec-title">My <em>Abilities</em><br>&amp; Talents</h2>
+      <div class="sec-divider"></div>
+      <div class="cards">
+        <div class="card">
+          <span class="card-icon">✅</span>
+          <div class="card-title">I Can</div>
+          <div class="card-text">I <strong>can</strong> analyze situations quickly.<br>I <strong>can</strong> to have strength.<br>I <strong>can</strong> to have energy.</div>
+        </div>
+        <div class="card">
+          <span class="card-icon">❌</span>
+          <div class="card-title">I Can't</div>
+          <div class="card-text">I <strong>can't</strong>Well, currently I lost the speed.<br>I <strong>can't</strong>know how to swim</div>
+        </div>
+        <div class="card">
+          <span class="card-icon">⏮️</span>
+          <div class="card-title">In the Past</div>
+          <div class="card-text">I <strong>could</strong>I could play video games all day.<br>I <strong>couldn't</strong>play anymore because I don’t have time..</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PAST MEMORY -->
+<section class="section sec-warm">
+  <div class="sec-bg-num">5</div>
+  <div class="sec-inner">
+    <div class="sec-bar"></div>
+    <div class="sec-body">
+      <span class="sec-label">Section 05</span>
+      <h2 class="sec-title">A Memory<br><em>I'll Never Forget</em></h2>
+      <div class="sec-divider"></div>
+      <div class="quote">
+        <p>"A memory I will never forget  
+            "I went to the Coffee Park with my family to enjoy those unforgettable moments. Everything was perfect, and we could see how happy we were. However, we then saw some incidents happen that left us marked forever."</p>
+        <p class="quote-meta">It happened on the 10th of 2024</p>
+      </div>
+      <div class="tags">
+        <span class="tag hi">was / were</span>
+        <span class="tag">went</span>
+        <span class="tag">visited</span>
+        <span class="tag">park of coffee</span>
+        <span class="tag">saw</span>
+        <span class="tag">could</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-big">Thank<br><span>You!</span></div>
+  <p class="footer-sub">Any questions?</p>
+</footer>
+
+</body>
+</html>
