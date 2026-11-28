@@ -1,0 +1,321 @@
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --card-light: #334155;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent-past: #f59e0b;
+  --accent-future: #38bdf8;
+  --accent-green: #10b981;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Top Bar */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 28px;
+  background: rgba(15, 23, 42, 0.9);
+  border-bottom: 1px solid #334155;
+  z-index: 10;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+.controls-top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.timer-box {
+  background: var(--card);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #334155;
+}
+
+button {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid #475569;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+button:hover {
+  background: var(--card-light);
+}
+
+button.active {
+  background: var(--accent-future);
+  color: #0f172a;
+  border-color: var(--accent-future);
+}
+
+/* Main Slide Container */
+main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 48px;
+  position: relative;
+}
+
+.slide {
+  display: none;
+  width: 100%;
+  max-width: 1050px;
+  animation: fadeIn 0.35s ease;
+}
+
+.slide.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tag {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+.tag.past { background: rgba(245, 158, 11, 0.15); color: var(--accent-past); border: 1px solid var(--accent-past); }
+.tag.future { background: rgba(56, 189, 248, 0.15); color: var(--accent-future); border: 1px solid var(--accent-future); }
+.tag.intro { background: rgba(16, 185, 129, 0.15); color: var(--accent-green); border: 1px solid var(--accent-green); }
+
+h1 {
+  font-size: 3.4rem;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  background: linear-gradient(90deg, #ffffff, #94a3b8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h2 {
+  font-size: 2.3rem;
+  margin-bottom: 24px;
+  color: #ffffff;
+}
+
+.subtitle {
+  font-size: 1.35rem;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+/* Cards Grid */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card p, .card li {
+  font-size: 1.1rem;
+  color: #cbd5e1;
+  line-height: 1.55;
+}
+
+.card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card li::before {
+  content: "▹ ";
+  color: var(--accent-future);
+  font-weight: bold;
+}
+
+.past-card li::before {
+  color: var(--accent-past);
+}
+
+.highlight-past { color: var(--accent-past); font-weight: 700; }
+.highlight-future { color: var(--accent-future); font-weight: 700; }
+.highlight-green { color: var(--accent-green); font-weight: 700; }
+
+/* Presenter Notes Drawer */
+#notes-panel {
+  display: none;
+  background: #020617;
+  border-top: 2px solid var(--accent-future);
+  padding: 18px 40px;
+  max-height: 210px;
+  overflow-y: auto;
+}
+
+#notes-panel.visible {
+  display: block;
+}
+
+#notes-panel h4 {
+  color: var(--accent-future);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+#notes-text {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+}
+
+/* Footer Navigation */
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 28px;
+  background: rgba(15, 23, 42, 0.9);
+  border-top: 1px solid #334155;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 6px;
+  background: var(--card);
+  border-radius: 10px;
+  margin: 0 24px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-past), var(--accent-future));
+  width: 20%;
+  transition: width 0.3s ease;
+}
+
+#slide-counter {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-right: 16px;
+}
+
+@media (max-width: 850px) {
+  .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  h1 { font-size: 2.2rem; }
+  h2 { font-size: 1.6rem; }
+  main { padding: 16px; overflow-y: auto; }
+}
+
+/* Image Layouts */
+.split-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.slide:last-of-type .split-layout {
+  grid-template-columns: 1.4fr 1fr;
+}
+
+.stack-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.image-box {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid #334155;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  height: 100%;
+  min-height: 320px;
+}
+
+.past-border { border-color: var(--accent-past); }
+.future-border { border-color: var(--accent-future); }
+
+.image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-img {
+  width: 100%;
+  height: 155px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  border: 1px solid #334155;
+}
+
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
